@@ -7,8 +7,8 @@ This Docker setup bundles both the frontend (React + TypeScript + Vite) and back
 1. **Clone the repository**
 
    ```bash
-   git clone <your-repo-url>
-   cd Todo
+   git clone <repo-url>
+   cd Todo-Es
    ```
 
 2. **Run with Docker Compose (One Command)**
