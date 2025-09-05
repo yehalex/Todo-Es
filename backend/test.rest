@@ -1,0 +1,96 @@
+### Health Check
+GET http://localhost:3000/health
+
+### API Documentation
+GET http://localhost:3000/
+
+### Get All Todos
+GET http://localhost:3000/api/todos
+
+### Get Todo by ID
+GET http://localhost:3000/api/todos/1
+
+### Create New Todo
+POST http://localhost:3000/api/todos
+Content-Type: application/json
+
+{
+  "name": "Complete project documentation",
+  "content": "Write comprehensive documentation for the TODO API project including setup instructions and API endpoints",
+  "remarks": "High priority task for project completion",
+  "time": "14:30:00",
+  "date": "2024-01-15",
+  "location": "Office",
+  "creator": "john_doe"
+}
+
+### Create Another Todo
+POST http://localhost:3000/api/todos
+Content-Type: application/json
+
+{
+  "name": "Team meeting",
+  "content": "Weekly team standup meeting to discuss project progress",
+  "remarks": "Bring laptop and notes",
+  "time": "10:00:00",
+  "date": "2024-01-16",
+  "location": "Conference Room A",
+  "creator": "jane_smith"
+}
+
+### Update Todo
+PUT http://localhost:3000/api/todos/1
+Content-Type: application/json
+
+{
+  "name": "Complete project documentation - Updated",
+  "content": "Write comprehensive documentation for the TODO API project including setup instructions, API endpoints, and deployment guide",
+  "remarks": "High priority task for project completion - Updated with deployment guide",
+  "time": "15:00:00",
+  "date": "2024-01-15",
+  "location": "Home Office",
+  "creator": "john_doe"
+}
+
+### Get Todos by Creator
+GET http://localhost:3000/api/todos/creator/john_doe
+
+### Delete Todo
+DELETE http://localhost:3000/api/todos/1
+
+### Test Validation - Missing Required Fields
+POST http://localhost:3000/api/todos
+Content-Type: application/json
+
+{
+  "name": "",
+  "content": "Test content"
+}
+
+### Test Validation - Invalid Date Format
+POST http://localhost:3000/api/todos
+Content-Type: application/json
+
+{
+  "name": "Test Todo",
+  "content": "Test content",
+  "creator": "test_user",
+  "date": "invalid-date"
+}
+
+### Test Validation - Invalid Time Format
+POST http://localhost:3000/api/todos
+Content-Type: application/json
+
+{
+  "name": "Test Todo",
+  "content": "Test content",
+  "creator": "test_user",
+  "time": "25:70:90"
+}
+
+### Test Invalid ID Parameter
+GET http://localhost:3000/api/todos/invalid_id
+
+### Test Non-existent Todo
+GET http://localhost:3000/api/todos/999
